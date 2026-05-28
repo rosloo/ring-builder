@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diamond Ring Builder</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a1a;background:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.wrap{max-width:720px;width:100%;padding:1.5rem 1rem}
+.at-h{text-align:center;margin-bottom:1.5rem}
+.at-h h1{font-family:Georgia,'Times New Roman',serif;font-size:14px;font-weight:400;letter-spacing:0.22em;text-transform:uppercase;color:#888}
+.at-h .bar{width:40px;height:1px;background:#C9A96E;margin:8px auto 0}
+.at-lay{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:0;border:0.5px solid #e8e6e2;border-radius:12px;overflow:hidden}
+@media(max-width:680px){.at-lay{grid-template-columns:1fr}.at-r{border-left:none !important;border-top:0.5px solid #e8e6e2}}
+.at-hero{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.5rem;background:#fafaf8;min-height:440px}
+.at-name{font-family:Georgia,serif;font-size:11px;font-weight:400;letter-spacing:0.15em;text-transform:uppercase;color:#aaa;margin-top:18px}
+.at-desc{font-size:12px;color:#888;margin-top:4px;text-align:center;line-height:1.6;max-width:260px}
+.at-pr{margin-top:16px;text-align:center}
+.at-pr .lbl{font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#bbb}
+.at-pr .amt{font-family:Georgia,serif;font-size:20px;font-weight:400;margin-top:3px;letter-spacing:0.03em}
+.at-r{padding:1.5rem;overflow-y:auto;max-height:560px;border-left:0.5px solid #e8e6e2}
+.at-sec{margin-bottom:1.25rem}
+.at-lbl{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#aaa;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.at-lbl .val{font-size:11px;letter-spacing:0.02em;color:#888;text-transform:none}
+.at-shapes{display:flex;gap:6px;flex-wrap:wrap}
+.at-sh{width:44px;height:44px;border-radius:8px;border:0.5px solid #e0ddd8;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
+.at-sh:hover{border-color:#c0bdb8}
+.at-sh.on{border-color:#C9A96E;border-width:1.5px}
+.at-sh svg{width:22px;height:22px}
+.at-metals{display:flex;gap:10px;align-items:center}
+.at-mt{width:30px;height:30px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all 0.15s;position:relative}
+.at-mt:hover{transform:scale(1.1)}
+.at-mt.on{border-color:#C9A96E;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #C9A96E}
+.at-mt .tip{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:0.05em;color:#aaa;white-space:nowrap;opacity:0;transition:opacity 0.15s}
+.at-mt.on .tip,.at-mt:hover .tip{opacity:1}
+.at-grid{display:flex;flex-wrap:wrap;gap:5px}
+.at-btn{font-size:12px;padding:6px 14px;border-radius:8px;border:0.5px solid #e0ddd8;background:#fff;color:#888;cursor:pointer;transition:all 0.12s;min-width:38px;text-align:center}
+.at-btn:hover{border-color:#c0bdb8;color:#444}
+.at-btn.on{border-color:#C9A96E;color:#1a1a1a;background:rgba(201,169,110,0.06)}
+.at-sl{display:flex;align-items:center;gap:10px}
+.at-sl input[type=range]{flex:1;-webkit-appearance:none;height:4px;background:#e8e6e2;border-radius:2px;outline:none}
+.at-sl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:1.5px solid #C9A96E;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+.at-cta-row{margin-top:1.5rem}
+.at-cta{width:100%;padding:12px;border-radius:8px;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;border:none;background:#1B2A4A;color:white;transition:all 0.15s}
+.at-cta:hover{background:#253A60}
+.at-divider{height:0.5px;background:#e8e6e2;margin:1rem 0}
+.footer{text-align:center;padding:1.5rem;font-size:11px;color:#bbb;letter-spacing:0.05em}
+@media(prefers-color-scheme:dark){
+  body{background:#1a1a1a;color:#e8e8e8}
+  .at-hero{background:#222}
+  .at-lay,.at-r,.at-divider{border-color:#333}
+  .at-sh,.at-btn{background:#222;border-color:#333;color:#aaa}
+  .at-btn:hover,.at-sh:hover{border-color:#555;color:#ddd}
+  .at-btn.on{background:rgba(201,169,110,0.12);color:#e8e8e8;border-color:#C9A96E}
+  .at-mt.on{box-shadow:0 0 0 2px #1a1a1a,0 0 0 3.5px #C9A96E}
+  .at-sl input[type=range]{background:#333}
+  .at-sl input[type=range]::-webkit-slider-thumb{background:#333;border-color:#C9A96E}
+  .at-cta{background:#C9A96E;color:#1a1a1a}
+  .at-cta:hover{background:#D4B87E}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="at-h"><h1>Design your ring</h1><div class="bar"></div></div>
+  <div class="at-lay">
+    <div class="at-hero" id="hero"></div>
+    <div class="at-r" id="cfg"></div>
+  </div>
+  <div class="footer">Diamond Ring Builder Prototype</div>
+</div>
+
+<script>
+const S={shape:'Round',carat:1.0,color:'G',clarity:'VS2',setting:'Solitaire',metal:'Platinum',prongs:'6 Round',finish:'Polished',width:2.0,accent:'None'};
+const MC={
+  'Platinum':{b:'#C0C4CA',h:'#E0E2E8',d:'#8C8E96',s:'#A8ABB2'},
+  'White gold':{b:'#C8C7BF',h:'#E4E3DB',d:'#98978F',s:'#B0AFA7'},
+  'Yellow gold':{b:'#CFA33A',h:'#EDCC6E',d:'#9A7518',s:'#B8922C'},
+  'Rose gold':{b:'#C28474',h:'#E4A898',d:'#96584A',s:'#AD6E60'}
+};
+const metalFills=[['Platinum','#C8CBD0'],['White gold','#D0CFCA'],['Yellow gold','#D4AA42'],['Rose gold','#CA8E80']];
+const prongsByShape={
+  Round:['4 Round','6 Round','4 Claw','6 Claw','Double'],
+  Oval:['4 Round','6 Round','4 Claw','Double'],
+  Princess:['4 V-tip','4 Claw','4 Round'],
+  Cushion:['4 Round','6 Round','Double','4 Claw'],
+  Emerald:['4 Corner','4 Flat','Double'],
+  Pear:['V + 4 Round','V + 2 Round','3 Claw'],
+  Marquise:['2V + 4 Round','2V + 2 Round','6 Claw'],
+  Radiant:['4 Corner','4 Flat','Double'],
+  Asscher:['4 Corner','4 Flat','Double'],
+  Heart:['V + 4 Round','5 Round','3 Claw']
+};
+
+function colorTint(c){return({D:[245,247,255],E:[242,244,252],F:[240,241,248],G:[238,239,244],H:[236,236,240],I:[234,233,228],J:[231,229,218],K:[228,225,208]})[c]||[238,239,244];}
+function w(v){const[r,g,b]=colorTint(S.color);return`rgb(${Math.min(255,r+v)},${Math.min(255,g+v)},${Math.min(255,b+v)})`;}
+function d(v){const[r,g,b]=colorTint(S.color);return`rgb(${Math.max(0,r-v)},${Math.max(0,g-v)},${Math.max(0,b-v)})`;}
+
+function getShapeOutline(sh,cx,cy,r){
+  if(sh==='Round')return{pts:n=>{const p=[];for(let i=0;i<n;i++){const a=Math.PI*2/n*i-Math.PI/2;p.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r*0.95]);}return p;}};
+  if(sh==='Oval')return{pts:n=>{const p=[];for(let i=0;i<n;i++){const a=Math.PI*2/n*i-Math.PI/2;p.push([cx+Math.cos(a)*r*0.74,cy+Math.sin(a)*r]);}return p;}};
+  if(sh==='Princess'){const d2=r*0.98;return{pts:()=>[[cx,cy-d2],[cx+d2,cy],[cx,cy+d2],[cx-d2,cy]]};}
+  if(sh==='Cushion'){const hs=r*0.69;return{pts:n=>{const p=[];for(let i=0;i<n;i++){const a=Math.PI*2/n*i-Math.PI/2;p.push([cx+Math.cos(a)*hs*1.3,cy+Math.sin(a)*hs*1.3]);}return p;}};}
+  if(sh==='Emerald'){const hw=r*0.78,hh=r*0.55;return{corners:[[cx-hw,cy-hh],[cx+hw,cy-hh],[cx+hw,cy+hh],[cx-hw,cy+hh]]};}
+  if(sh==='Pear')return{tip:[cx,cy-r*1.02],bottom:[cx,cy+r*0.92],sides:[[cx+r*0.82,cy+r*0.1],[cx-r*0.82,cy+r*0.1]],shoulders:[[cx+r*0.7,cy-r*0.4],[cx-r*0.7,cy-r*0.4]]};
+  if(sh==='Marquise')return{tips:[[cx,cy-r*1.08],[cx,cy+r*1.08]],sides:[[cx+r*0.52,cy],[cx-r*0.52,cy]],quarters:[[cx+r*0.4,cy-r*0.55],[cx-r*0.4,cy-r*0.55],[cx+r*0.4,cy+r*0.55],[cx-r*0.4,cy+r*0.55]]};
+  if(sh==='Radiant'){const hw=r*0.68,hh=r*0.58;return{corners:[[cx-hw,cy-hh],[cx+hw,cy-hh],[cx+hw,cy+hh],[cx-hw,cy+hh]]};}
+  if(sh==='Asscher'){const hs=r*0.65;return{corners:[[cx-hs,cy-hs],[cx+hs,cy-hs],[cx+hs,cy+hs],[cx-hs,cy+hs]]};}
+  if(sh==='Heart')return{bottom:[cx,cy+r*0.8],lobes:[[cx-r*0.62,cy-r*0.45],[cx+r*0.62,cy-r*0.45]],sides:[[cx-r*0.88,cy+r*0.05],[cx+r*0.88,cy+r*0.05]]};
+  return{pts:n=>{const p=[];for(let i=0;i<n;i++){const a=Math.PI*2/n*i-Math.PI/2;p.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r]);}return p;}};
+}
+
+function getProngPositions(sh,cx,cy,r,pt){
+  const out=getShapeOutline(sh,cx,cy,r);const pos=[];
+  if(sh==='Round'||sh==='Oval'||sh==='Cushion'){
+    const n=pt.startsWith('6')?6:pt==='Double'?8:4;
+    const pts=out.pts(n);pts.forEach(([x,y])=>pos.push({x,y,type:pt.includes('Claw')?'claw':'round'}));
+  } else if(sh==='Princess'){
+    out.pts().forEach(([x,y])=>pos.push({x,y,type:pt.includes('V')?'vtip':pt.includes('Claw')?'claw':'round'}));
+  } else if(['Emerald','Radiant','Asscher'].includes(sh)){
+    const c=out.corners;
+    if(pt==='Double'){c.forEach(([x,y])=>{const dx2=(x-cx)*0.08,dy2=(y-cy)*0.08;pos.push({x:x+dy2,y:y-dx2,type:'round'});pos.push({x:x-dy2,y:y+dx2,type:'round'});});}
+    else{c.forEach(([x,y])=>pos.push({x,y,type:pt.includes('Flat')?'flat':'round'}));}
+  } else if(sh==='Pear'){
+    pos.push({x:out.tip[0],y:out.tip[1],type:'vtip'});
+    if(pt.includes('4')){out.shoulders.forEach(([x,y])=>pos.push({x,y,type:'round'}));out.sides.forEach(([x,y])=>pos.push({x,y,type:'round'}));}
+    else if(pt.includes('2 Round')){out.sides.forEach(([x,y])=>pos.push({x,y,type:'round'}));}
+    else{out.sides.forEach(([x,y])=>pos.push({x,y,type:'claw'}));}
+  } else if(sh==='Marquise'){
+    out.tips.forEach(([x,y])=>pos.push({x,y,type:'vtip'}));
+    if(pt.includes('4 Round')||pt.includes('6')){out.quarters.forEach(([x,y])=>pos.push({x,y,type:pt.includes('Claw')?'claw':'round'}));}
+    else{out.sides.forEach(([x,y])=>pos.push({x,y,type:'round'}));}
+  } else if(sh==='Heart'){
+    pos.push({x:out.bottom[0],y:out.bottom[1],type:'vtip'});
+    out.lobes.forEach(([x,y])=>pos.push({x,y,type:'round'}));
+    if(pt.includes('4')||pt==='5 Round'){out.sides.forEach(([x,y])=>pos.push({x,y,type:'round'}));}
+  }
+  return pos;
+}
+
+function drawProng(px,py,cx,cy,type,m){
+  const a=Math.atan2(py-cy,px-cx);
+  if(type==='vtip'){
+    const inX=px-Math.cos(a)*5,inY=py-Math.sin(a)*5,outX=px+Math.cos(a)*5,outY=py+Math.sin(a)*5;
+    return`<line x1="${inX}" y1="${inY}" x2="${outX}" y2="${outY}" stroke="${m.s}" stroke-width="1.2" stroke-linecap="round"/><path d="M${outX+Math.cos(a-0.5)*3} ${outY+Math.sin(a-0.5)*3} L${outX+Math.cos(a)*2} ${outY+Math.sin(a)*2} L${outX+Math.cos(a+0.5)*3} ${outY+Math.sin(a+0.5)*3}" fill="none" stroke="${m.d}" stroke-width="0.8" stroke-linecap="round"/>`;
+  }
+  if(type==='claw'){
+    const outX=px+Math.cos(a)*7,outY=py+Math.sin(a)*7;
+    return`<line x1="${px-Math.cos(a)*4}" y1="${py-Math.sin(a)*4}" x2="${outX}" y2="${outY}" stroke="${m.s}" stroke-width="1" stroke-linecap="round"/><circle cx="${outX}" cy="${outY}" r="0.8" fill="${m.h}"/>`;
+  }
+  if(type==='flat'){return`<rect x="${px-2.5}" y="${py-4}" width="5" height="8" rx="1" fill="${m.h}" stroke="${m.d}" stroke-width="0.3" transform="rotate(${a*180/Math.PI+90} ${px} ${py})"/>`;}
+  return`<circle cx="${px}" cy="${py}" r="2" fill="${m.h}" stroke="${m.d}" stroke-width="0.35"/>`;
+}
+
+function diamondSVG(shape,cx,cy,r){
+  let svg='';
+  if(shape==='Round'||shape==='Oval'||shape==='Cushion'){
+    const isO=shape==='Oval',isC=shape==='Cushion';
+    const rx2=isO?r*0.74:isC?r*0.69*1.3:r,ry2=isO?r:isC?r*0.69*1.3:r*0.95;
+    const clip=isC?`<rect x="${cx-r*0.69}" y="${cy-r*0.69}" width="${r*1.38}" height="${r*1.38}" rx="${r*0.35}"/>`:isO?`<ellipse cx="${cx}" cy="${cy}" rx="${rx2}" ry="${ry2}"/>`:`<circle cx="${cx}" cy="${cy}" r="${r*0.97}"/>`;
+    svg+=`<clipPath id="dc">${clip}</clipPath><g clip-path="url(#dc)">`;
+    svg+=isC?`<rect x="${cx-r*0.69}" y="${cy-r*0.69}" width="${r*1.38}" height="${r*1.38}" rx="${r*0.35}" fill="${w(8)}"/>`:`<ellipse cx="${cx}" cy="${cy}" rx="${rx2}" ry="${ry2}" fill="${w(8)}"/>`;
+    const n=8,tR=0.42,pts=[],tpts=[];
+    for(let i=0;i<n;i++){const a=Math.PI*2/n*i-Math.PI/2;pts.push([cx+Math.cos(a)*rx2*0.95,cy+Math.sin(a)*ry2*0.95]);tpts.push([cx+Math.cos(a)*rx2*tR,cy+Math.sin(a)*ry2*tR]);}
+    const fl=[d(20),w(15),d(35),w(10),d(15),w(20),d(30),w(5)];
+    for(let i=0;i<n;i++){const ni=(i+1)%n;svg+=`<polygon points="${tpts[i][0]},${tpts[i][1]} ${pts[i][0]},${pts[i][1]} ${pts[ni][0]},${pts[ni][1]} ${tpts[ni][0]},${tpts[ni][1]}" fill="${fl[i]}" opacity="0.65"/>`;svg+=`<line x1="${tpts[i][0]}" y1="${tpts[i][1]}" x2="${pts[i][0]}" y2="${pts[i][1]}" stroke="${d(40)}" stroke-width="0.3" opacity="0.18"/>`;}
+    const sf=[w(18),d(10),w(12),d(25),w(15),d(8),w(20),d(18)];
+    for(let i=0;i<n;i++){const ni=(i+1)%n;const ma=Math.PI*2/n*(i+0.5)-Math.PI/2;const mp=[cx+Math.cos(ma)*rx2*0.68,cy+Math.sin(ma)*ry2*0.65];svg+=`<polygon points="${tpts[i][0]},${tpts[i][1]} ${mp[0]},${mp[1]} ${tpts[ni][0]},${tpts[ni][1]}" fill="${sf[i]}" opacity="0.45"/>`;}
+    svg+=`<polygon points="${tpts.map(p=>p.join(',')).join(' ')}" fill="${w(12)}" opacity="0.35"/>`;
+    svg+=`<polygon points="${tpts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${d(40)}" stroke-width="0.4" opacity="0.25"/>`;
+    if(isO){svg+=`<rect x="${cx-rx2*0.45}" y="${cy-ry2*0.06}" width="${rx2*0.9}" height="${ry2*0.03}" fill="${d(18)}" opacity="0.12" rx="1"/>`;}
+    svg+=`<ellipse cx="${cx-rx2*0.18}" cy="${cy-ry2*0.2}" rx="${rx2*0.25}" ry="${ry2*0.1}" fill="white" opacity="0.16" transform="rotate(-20 ${cx-rx2*0.18} ${cy-ry2*0.2})"/>`;
+    [[0.32,-0.4,2.2],[-0.35,0.22,1.8],[0.12,-0.62,1.5]].forEach(([dx,dy,sz])=>{const x=cx+dx*rx2,y=cy+dy*ry2;svg+=`<line x1="${x-sz}" y1="${y}" x2="${x+sz}" y2="${y}" stroke="white" stroke-width="0.6" opacity="0.45" stroke-linecap="round"/><line x1="${x}" y1="${y-sz}" x2="${x}" y2="${y+sz}" stroke="white" stroke-width="0.6" opacity="0.45" stroke-linecap="round"/>`;});
+    svg+=`</g>`;
+  }
+  else if(['Emerald','Asscher','Radiant'].includes(shape)){
+    const isA=shape==='Asscher',isR=shape==='Radiant';const hw=isA?r*0.68:r*0.78,hh=isA?r*0.68:r*0.55,cr=isR?3:isA?2:2.5;
+    svg+=`<clipPath id="dc"><rect x="${cx-hw}" y="${cy-hh}" width="${hw*2}" height="${hh*2}" rx="${cr}"/></clipPath><g clip-path="url(#dc)"><rect x="${cx-hw}" y="${cy-hh}" width="${hw*2}" height="${hh*2}" fill="${w(5)}" rx="${cr}"/>`;
+    for(let i=0;i<4;i++){const t=(i+1)/4,sw=hw*(1-t*0.28),sh=hh*(1-t*0.28);svg+=`<rect x="${cx-sw}" y="${cy-sh}" width="${sw*2}" height="${sh*2}" fill="none" stroke="${d(30+i*5)}" stroke-width="0.4" opacity="${0.22-i*0.03}" rx="1"/>`;[[cx-sw,cy-sh,cx-sw*(1-0.22),cy-sh*(1-0.22)],[cx+sw,cy-sh,cx+sw*(1-0.22),cy-sh*(1-0.22)],[cx-sw,cy+sh,cx-sw*(1-0.22),cy+sh*(1-0.22)],[cx+sw,cy+sh,cx+sw*(1-0.22),cy+sh*(1-0.22)]].forEach(([x1,y1,x2,y2])=>{svg+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${d(25)}" stroke-width="0.3" opacity="0.18"/>`;});}
+    [{x:cx-hw*0.6,y:cy-hh*0.4,w:hw*0.5,h:hh*0.35,f:d(25),o:0.28},{x:cx+hw*0.15,y:cy-hh*0.1,w:hw*0.45,h:hh*0.55,f:w(12),o:0.22},{x:cx-hw*0.35,y:cy+hh*0.1,w:hw*0.6,h:hh*0.4,f:d(18),o:0.18}].forEach(z=>{svg+=`<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" fill="${z.f}" opacity="${z.o}"/>`;});
+    if(isR){for(let i=0;i<6;i++){const a=Math.PI*2/6*i;svg+=`<line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(a)*hw*0.85}" y2="${cy+Math.sin(a)*hh*0.85}" stroke="${d(30)}" stroke-width="0.25" opacity="0.1"/>`;}}
+    svg+=`<rect x="${cx-hw*0.2}" y="${cy-hh*0.3}" width="${hw*0.38}" height="${hh*0.12}" fill="white" opacity="0.1" rx="1"/><rect x="${cx-hw}" y="${cy-hh}" width="${hw*2}" height="${hh*2}" fill="none" stroke="${d(50)}" stroke-width="0.5" opacity="0.3" rx="${cr}"/></g>`;
+  }
+  else if(shape==='Princess'){
+    const dia=r*0.98;
+    svg+=`<clipPath id="dc"><rect x="${cx-r*0.69}" y="${cy-r*0.69}" width="${r*1.38}" height="${r*1.38}" rx="1" transform="rotate(45 ${cx} ${cy})"/></clipPath><g clip-path="url(#dc)"><rect x="${cx-r*0.69}" y="${cy-r*0.69}" width="${r*1.38}" height="${r*1.38}" fill="${w(5)}" transform="rotate(45 ${cx} ${cy})"/>`;
+    const co=[[cx,cy-dia],[cx+dia,cy],[cx,cy+dia],[cx-dia,cy]],ts=dia*0.38,tc=[[cx,cy-ts],[cx+ts,cy],[cx,cy+ts],[cx-ts,cy]];
+    const fl=[w(15),d(25),d(15),w(10)];
+    for(let i=0;i<4;i++){const ni=(i+1)%4;svg+=`<polygon points="${tc[i][0]},${tc[i][1]} ${co[i][0]},${co[i][1]} ${co[ni][0]},${co[ni][1]} ${tc[ni][0]},${tc[ni][1]}" fill="${fl[i]}" opacity="0.55"/>`;const mid=[(co[i][0]+co[ni][0])/2,(co[i][1]+co[ni][1])/2];svg+=`<line x1="${tc[i][0]}" y1="${tc[i][1]}" x2="${mid[0]}" y2="${mid[1]}" stroke="${d(30)}" stroke-width="0.3" opacity="0.18"/><line x1="${tc[ni][0]}" y1="${tc[ni][1]}" x2="${mid[0]}" y2="${mid[1]}" stroke="${d(30)}" stroke-width="0.3" opacity="0.18"/>`;}
+    svg+=`<polygon points="${tc.map(p=>p.join(',')).join(' ')}" fill="${w(10)}" opacity="0.35"/><polygon points="${tc.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${d(35)}" stroke-width="0.35" opacity="0.22"/>`;
+    for(let i=0;i<4;i++){svg+=`<line x1="${tc[i][0]}" y1="${tc[i][1]}" x2="${co[i][0]}" y2="${co[i][1]}" stroke="${d(35)}" stroke-width="0.3" opacity="0.18"/>`;}
+    svg+=`<ellipse cx="${cx-dia*0.1}" cy="${cy-dia*0.15}" rx="${dia*0.14}" ry="${dia*0.06}" fill="white" opacity="0.14" transform="rotate(-40 ${cx} ${cy})"/><rect x="${cx-r*0.69}" y="${cy-r*0.69}" width="${r*1.38}" height="${r*1.38}" fill="none" stroke="${d(50)}" stroke-width="0.5" opacity="0.3" rx="1" transform="rotate(45 ${cx} ${cy})"/></g>`;
+  }
+  else if(shape==='Pear'){
+    const path=`M${cx} ${cy-r*1.02}C${cx+r*0.92} ${cy-r*0.32} ${cx+r*0.82} ${cy+r*0.72} ${cx} ${cy+r*0.92}C${cx-r*0.82} ${cy+r*0.72} ${cx-r*0.92} ${cy-r*0.32} ${cx} ${cy-r*1.02}Z`;
+    svg+=`<clipPath id="dc"><path d="${path}"/></clipPath><g clip-path="url(#dc)"><path d="${path}" fill="${w(5)}"/>`;
+    const ctr=[cx,cy-r*0.1],n=7,pts=[],outer=[];
+    for(let i=0;i<n;i++){const a=Math.PI*2/n*i-Math.PI/2;pts.push([ctr[0]+Math.cos(a)*r*0.3,ctr[1]+Math.sin(a)*r*0.32]);outer.push([ctr[0]+Math.cos(a)*(i<3?r*0.88:r*0.75),ctr[1]+Math.sin(a)*(i<3?r*0.85:r*0.72)]);}
+    const fl=[d(20),w(15),d(32),w(8),d(15),w(18),d(25)];
+    for(let i=0;i<n;i++){const ni=(i+1)%n;svg+=`<polygon points="${pts[i][0]},${pts[i][1]} ${outer[i][0]},${outer[i][1]} ${outer[ni][0]},${outer[ni][1]} ${pts[ni][0]},${pts[ni][1]}" fill="${fl[i]}" opacity="0.58"/><line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${outer[i][0]}" y2="${outer[i][1]}" stroke="${d(30)}" stroke-width="0.3" opacity="0.16"/>`;}
+    svg+=`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${w(10)}" opacity="0.32"/><ellipse cx="${cx-r*0.12}" cy="${cy-r*0.32}" rx="${r*0.18}" ry="${r*0.07}" fill="white" opacity="0.14" transform="rotate(-25 ${cx} ${cy})"/><path d="${path}" fill="none" stroke="${d(50)}" stroke-width="0.5" opacity="0.3"/></g>`;
+  }
+  else if(shape==='Marquise'){
+    const rx=r*0.52,ry=r*1.08;
+    svg+=`<clipPath id="dc"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/></clipPath><g clip-path="url(#dc)"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${w(5)}"/>`;
+    const n=8,tR=0.4,pts=[],tpts=[];
+    for(let i=0;i<n;i++){const a=Math.PI*2/n*i-Math.PI/2;pts.push([cx+Math.cos(a)*rx*0.95,cy+Math.sin(a)*ry*0.95]);tpts.push([cx+Math.cos(a)*rx*tR,cy+Math.sin(a)*ry*tR]);}
+    const fl=[d(22),w(14),d(30),w(8),d(18),w(18),d(28),w(6)];
+    for(let i=0;i<n;i++){const ni=(i+1)%n;svg+=`<polygon points="${tpts[i][0]},${tpts[i][1]} ${pts[i][0]},${pts[i][1]} ${pts[ni][0]},${pts[ni][1]} ${tpts[ni][0]},${tpts[ni][1]}" fill="${fl[i]}" opacity="0.58"/><line x1="${tpts[i][0]}" y1="${tpts[i][1]}" x2="${pts[i][0]}" y2="${pts[i][1]}" stroke="${d(35)}" stroke-width="0.3" opacity="0.18"/>`;}
+    svg+=`<polygon points="${tpts.map(p=>p.join(',')).join(' ')}" fill="${w(10)}" opacity="0.32"/><ellipse cx="${cx-rx*0.18}" cy="${cy-ry*0.18}" rx="${rx*0.22}" ry="${ry*0.08}" fill="white" opacity="0.14" transform="rotate(-15 ${cx} ${cy})"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${d(50)}" stroke-width="0.5" opacity="0.3"/></g>`;
+  }
+  else{
+    svg+=`<clipPath id="dc"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><g clip-path="url(#dc)"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${w(5)}"/>`;
+    const n=8,tR=r*0.4,pts=[],tpts=[];
+    for(let i=0;i<n;i++){const a=Math.PI*2/n*i-Math.PI/2;pts.push([cx+Math.cos(a)*r*0.95,cy+Math.sin(a)*r*0.92]);tpts.push([cx+Math.cos(a)*tR,cy+Math.sin(a)*tR]);}
+    const fl=[d(20),w(14),d(30),w(8),d(16),w(18),d(26),w(6)];
+    for(let i=0;i<n;i++){const ni=(i+1)%n;svg+=`<polygon points="${tpts[i][0]},${tpts[i][1]} ${pts[i][0]},${pts[i][1]} ${pts[ni][0]},${pts[ni][1]} ${tpts[ni][0]},${tpts[ni][1]}" fill="${fl[i]}" opacity="0.6"/><line x1="${tpts[i][0]}" y1="${tpts[i][1]}" x2="${pts[i][0]}" y2="${pts[i][1]}" stroke="${d(35)}" stroke-width="0.3" opacity="0.18"/>`;}
+    svg+=`<polygon points="${tpts.map(p=>p.join(',')).join(' ')}" fill="${w(10)}" opacity="0.35"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${d(50)}" stroke-width="0.5" opacity="0.3"/></g>`;
+  }
+  return svg;
+}
+
+function shapeIcon(sh,on){
+  const c=on?'#C9A96E':'#aaa',sw=on?'1.2':'0.8';
+  const ic={Round:`<circle cx="11" cy="11" r="8" fill="none" stroke="${c}" stroke-width="${sw}"/>`,Oval:`<ellipse cx="11" cy="11" rx="6" ry="8" fill="none" stroke="${c}" stroke-width="${sw}"/>`,Princess:`<rect x="5" y="5" width="12" height="12" fill="none" stroke="${c}" stroke-width="${sw}" transform="rotate(45 11 11)"/>`,Cushion:`<rect x="5" y="5" width="12" height="12" rx="3" fill="none" stroke="${c}" stroke-width="${sw}"/>`,Emerald:`<rect x="4" y="6" width="14" height="10" rx="1.5" fill="none" stroke="${c}" stroke-width="${sw}"/>`,Pear:`<path d="M11 3C15 7 15 15 11 19C7 15 7 7 11 3Z" fill="none" stroke="${c}" stroke-width="${sw}"/>`,Marquise:`<ellipse cx="11" cy="11" rx="4" ry="8" fill="none" stroke="${c}" stroke-width="${sw}"/>`,Radiant:`<rect x="5" y="6" width="12" height="10" rx="2" fill="none" stroke="${c}" stroke-width="${sw}"/>`,Asscher:`<rect x="5.5" y="5.5" width="11" height="11" rx="1" fill="none" stroke="${c}" stroke-width="${sw}"/>`,Heart:`<path d="M11 17C10 15 4 12 4 8C4 5 7 4 11 7C15 4 18 5 18 8C18 12 12 15 11 17Z" fill="none" stroke="${c}" stroke-width="${sw}"/>`};
+  return`<svg viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg">${ic[sh]||ic.Round}</svg>`;
+}
+
+function renderHero(){
+  const m=MC[S.metal],cx=140,gemCy=88,gr=24+S.carat*13,bw=Math.max(3.5,S.width*2.2),rw=65+bw*3.5;
+  const bl=cx-rw/2,br=cx+rw/2,bandY=175,stemBtm=gemCy+gr*0.65;
+  let svg=`<defs><linearGradient id="bnd" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="${m.d}"/><stop offset="25%" stop-color="${m.h}"/><stop offset="50%" stop-color="${m.b}"/><stop offset="75%" stop-color="${m.h}"/><stop offset="100%" stop-color="${m.d}"/></linearGradient><linearGradient id="stm" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${m.h}"/><stop offset="100%" stop-color="${m.b}"/></linearGradient><filter id="sh"><feGaussianBlur stdDeviation="5"/></filter></defs>`;
+  svg+=`<ellipse cx="${cx}" cy="260" rx="${rw*0.5}" ry="5" fill="${m.d}" opacity="0.08" filter="url(#sh)"/>`;
+  svg+=`<path d="M${bl} ${bandY} Q${bl-10} ${bandY+35} ${cx-rw*0.32} ${bandY+58} Q${cx} ${bandY+72} ${cx+rw*0.32} ${bandY+58} Q${br+10} ${bandY+35} ${br} ${bandY}" fill="none" stroke="url(#bnd)" stroke-width="${bw}" stroke-linecap="round"/>`;
+  let acc='';
+  if(S.accent==='PavÃ© band'){for(let i=0;i<22;i++){const t=i/21,a=Math.PI*0.18+t*Math.PI*0.64;acc+=`<circle cx="${cx+Math.cos(a+Math.PI)*(rw/2+3)}" cy="${bandY+22+Math.sin(a)*36}" r="1.3" fill="#E8E8EC" stroke="${m.d}" stroke-width="0.2" opacity="0.45"/>`;}}
+  if(S.accent==='Sapphire sides')acc+=`<circle cx="${cx-gr-9}" cy="${gemCy+4}" r="4" fill="#2D5FAA" stroke="${m.d}" stroke-width="0.4"/><circle cx="${cx+gr+9}" cy="${gemCy+4}" r="4" fill="#2D5FAA" stroke="${m.d}" stroke-width="0.4"/>`;
+  if(S.accent==='Hidden halo'){for(let i=0;i<10;i++){const a=Math.PI*2/10*i;acc+=`<circle cx="${cx+Math.cos(a)*(gr+3)}" cy="${gemCy+Math.sin(a)*(gr+3)*0.95+4}" r="1.2" fill="#E8E8EC" stroke="${m.d}" stroke-width="0.2" opacity="0.3"/>`;}}
+  if(S.accent==='Milgrain'){for(let i=0;i<28;i++){const t=i/27,a=Math.PI*0.14+t*Math.PI*0.72;acc+=`<circle cx="${cx+Math.cos(a+Math.PI)*(rw/2+bw*0.6+2)}" cy="${bandY+22+Math.sin(a)*38}" r="0.6" fill="${m.h}" opacity="0.45"/>`;}}
+  svg+=acc;
+  svg+=`<path d="M${bl} ${bandY} Q${bl+5} ${bandY-15} ${cx-gr*0.4} ${stemBtm}" fill="none" stroke="url(#stm)" stroke-width="1.5" stroke-linecap="round"/><path d="M${br} ${bandY} Q${br-5} ${bandY-15} ${cx+gr*0.4} ${stemBtm}" fill="none" stroke="url(#stm)" stroke-width="1.5" stroke-linecap="round"/>`;
+  let sett='';
+  if(S.setting==='Halo'){for(let i=0;i<16;i++){const a=Math.PI*2/16*i;sett+=`<circle cx="${cx+Math.cos(a)*(gr+7)}" cy="${gemCy+Math.sin(a)*(gr+7)*0.95}" r="2" fill="#E8E8EC" stroke="${m.d}" stroke-width="0.3" opacity="0.55"/>`;}}
+  if(S.setting==='Bezel')sett+=`<ellipse cx="${cx}" cy="${gemCy}" rx="${gr+4}" ry="${gr*0.95+4}" fill="none" stroke="url(#bnd)" stroke-width="3.5"/>`;
+  if(S.setting==='Three-stone'){const sr=gr*0.42;sett+=`<circle cx="${cx-gr-sr-6}" cy="${gemCy+5}" r="${sr}" fill="#E8E8EC" stroke="${m.d}" stroke-width="0.4" opacity="0.6"/><circle cx="${cx+gr+sr+6}" cy="${gemCy+5}" r="${sr}" fill="#E8E8EC" stroke="${m.d}" stroke-width="0.4" opacity="0.6"/>`;}
+  if(S.setting==='PavÃ©'){for(let i=-4;i<=4;i++){if(Math.abs(i)<2)continue;sett+=`<circle cx="${cx+i*10}" cy="${bandY-3+Math.abs(i)*2.5}" r="1.5" fill="#E8E8EC" stroke="${m.d}" stroke-width="0.2" opacity="0.5"/>`;}}
+  svg+=sett;
+  svg+=diamondSVG(S.shape,cx,gemCy,gr);
+  if(S.setting!=='Bezel'){getProngPositions(S.shape,cx,gemCy,gr,S.prongs).forEach(p=>{svg+=drawProng(p.x,p.y,cx,gemCy,p.type,m);});}
+  document.getElementById('hero').innerHTML=`<svg viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:280px">${svg}</svg>
+    <div class="at-name">${S.shape} ${S.setting}</div>
+    <div class="at-desc">${S.carat.toFixed(2)} carat Â· ${S.color} colour Â· ${S.clarity}<br>${S.metal} Â· ${S.prongs} prongs Â· ${S.finish}</div>
+    <div class="at-pr"><div class="lbl">Estimated price</div><div class="amt">${price()}</div></div>`;
+}
+
+function price(){const b=4800,cm=Math.pow(S.carat,1.8),ci=['D','E','F','G','H','I','J','K'].indexOf(S.color),li=['FL','IF','VVS1','VVS2','VS1','VS2','SI1','SI2'].indexOf(S.clarity);const raw=b*cm*(1-ci*0.06)*(1-li*0.07)*(S.shape==='Round'?1:0.78)+({'Platinum':800,'White gold':400,'Yellow gold':350,'Rose gold':370}[S.metal]||400)+({'Solitaire':0,'Halo':600,'PavÃ©':500,'Three-stone':1200,'Bezel':200}[S.setting]||0)+({'None':0,'PavÃ© band':450,'Sapphire sides':700,'Hidden halo':350,'Milgrain':200}[S.accent]||0);const lo=Math.round(raw*0.85/100)*100,hi=Math.round(raw*1.15/100)*100;return`$${lo.toLocaleString()} â $${hi.toLocaleString()}`;}
+
+function sec(l,c){return`<div class="at-sec"><div class="at-lbl">${l}</div>${c}</div>`;}
+
+function renderCfg(){
+  const shapes=['Round','Oval','Princess','Cushion','Emerald','Pear','Marquise','Radiant','Asscher','Heart'];
+  const avail=prongsByShape[S.shape]||['4 Round'];
+  if(!avail.includes(S.prongs))S.prongs=avail[0];
+  let h='';
+  h+=sec('Shape',`<div class="at-shapes">${shapes.map(s=>`<div class="at-sh${S.shape===s?' on':''}" data-k="shape" data-v="${s}" title="${s}">${shapeIcon(s,S.shape===s)}</div>`).join('')}</div>`);
+  h+=sec('Metal',`<div class="at-metals">${metalFills.map(([n,c])=>`<div class="at-mt${S.metal===n?' on':''}" data-k="metal" data-v="${n}" style="background:${c}"><span class="tip">${n}</span></div>`).join('')}</div>`);
+  h+=sec(`Carat <span class="val">${S.carat.toFixed(2)} ct</span>`,`<div class="at-sl"><input type="range" min="0.3" max="5" step="0.05" value="${S.carat}" id="cs"></div>`);
+  h+=sec('Colour',`<div class="at-grid">${['D','E','F','G','H','I','J','K'].map(c=>`<span class="at-btn${S.color===c?' on':''}" data-k="color" data-v="${c}">${c}</span>`).join('')}</div>`);
+  h+=sec('Clarity',`<div class="at-grid">${['FL','IF','VVS1','VVS2','VS1','VS2','SI1','SI2'].map(c=>`<span class="at-btn${S.clarity===c?' on':''}" data-k="clarity" data-v="${c}">${c}</span>`).join('')}</div>`);
+  h+=`<div class="at-divider"></div>`;
+  h+=sec('Setting',`<div class="at-grid">${['Solitaire','Halo','PavÃ©','Three-stone','Bezel'].map(s=>`<span class="at-btn${S.setting===s?' on':''}" data-k="setting" data-v="${s}">${s}</span>`).join('')}</div>`);
+  h+=sec('Prongs',`<div class="at-grid">${avail.map(p=>`<span class="at-btn${S.prongs===p?' on':''}" data-k="prongs" data-v="${p}">${p}</span>`).join('')}</div>`);
+  h+=sec(`Band width <span class="val">${S.width.toFixed(1)} mm</span>`,`<div class="at-sl"><input type="range" min="1" max="4" step="0.5" value="${S.width}" id="ws"></div>`);
+  h+=sec('Finish',`<div class="at-grid">${['Polished','Matte','Satin','Hammered'].map(f=>`<span class="at-btn${S.finish===f?' on':''}" data-k="finish" data-v="${f}">${f}</span>`).join('')}</div>`);
+  h+=sec('Accent',`<div class="at-grid">${['None','PavÃ© band','Sapphire sides','Hidden halo','Milgrain'].map(a=>`<span class="at-btn${S.accent===a?' on':''}" data-k="accent" data-v="${a}">${a}</span>`).join('')}</div>`);
+  document.getElementById('cfg').innerHTML=h;
+  document.getElementById('cfg').addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t){S[t.dataset.k]=t.dataset.v;renderAll();}});
+  document.getElementById('cs').addEventListener('input',e=>{S.carat=parseFloat(e.target.value);renderAll();});
+  document.getElementById('ws').addEventListener('input',e=>{S.width=parseFloat(e.target.value);renderAll();});
+}
+
+function renderAll(){renderCfg();renderHero();}
+renderAll();
+</script>
+</body>
+</html>
